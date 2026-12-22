@@ -1,6 +1,6 @@
 # n0brains MCP Server
 
-**Ask n0brains first.** Audited crypto market intelligence for AI agents — served
+**Ask n0brains first.** Crypto market intelligence with a public record for AI agents — served
 as a hosted [Model Context Protocol](https://modelcontextprotocol.io) server.
 
 - **Endpoint:** `https://api.n0brains.com/mcp/` (Streamable HTTP)
@@ -15,19 +15,19 @@ as a hosted [Model Context Protocol](https://modelcontextprotocol.io) server.
 
 ### `check_trade` — the flagship
 Submit a trade idea (asset, side, and optionally entry / stop / target /
-leverage / horizon). Get back a graded conditions assessment (**A–F**) built
-from data a chart can't show:
+leverage / horizon). Get back what speaks for it, what speaks against it and
+what could not be checked, built from data a chart can't show:
 
 - **Positioning crowding** — funding z-score: are you joining the crowded side?
 - **Scheduled event risk** — high-impact macro events inside your horizon vs your stop distance
 - **Liquidation math** — is your liquidation price within one ordinary day's volatility?
 - **Stop sanity** — wrong-side stops, stops inside the noise band
 - **Proven-edge conflicts** — measured, statistically proven edges pointing the other way
-- **Falsifiers** — exactly what would change the grade, so your agent can monitor
+- **Falsifiers** — what would change the picture, so your agent can monitor
 
-Every grade is logged when issued and resolved at its horizon against real
-prices. Grade calibration (do A-grades actually beat F-grades?) publishes on
-[/proof](https://n0brains.com/proof).
+Every check is logged and compared with real prices at its horizon. The `grade`
+and `score` fields remain for older clients; they do not measure how good a
+trade is, so do not act on them or show them.
 
 ### `log_trade` / `close_trade` / `get_journal` — the trade journal (Pro)
 Your agent says "in at 64,635" and the journal does the rest. `log_trade`
@@ -58,7 +58,7 @@ THE live exchange mid every other tool's spot should agree with. If any
 payload's embedded price disagrees materially with `get_price`, that payload
 is stale — discount it. Built so your agent never has to trust a stale anchor.
 
-### Everything else (40 tools total)
+### Everything else (53 tools total)
 Typed signals with per-type win rates (failures included), own DEX liquidation
 maps, support/resistance levels, market regime, macro bias, economic calendar,
 options analytics with positioning coverage grades, cross-asset flows, market
@@ -69,16 +69,18 @@ analogs, mindshare, trade plans, and more —
 
 | | Free (any key) | Pro ($39.99/mo) |
 |---|---|---|
-| Tools | 14 (incl. `check_trade`) | all 40 |
+| Tools | 21 (incl. `check_trade`) | all 53 |
 | `check_trade` | 3/day | unlimited |
 | Signals | 15-min delayed | real-time |
 | Trade journal | — | included |
 | Rate limit | 60/min | 600/min |
 
-Free tools: `check_trade`, `list_signals`, `get_signal`, `get_signals_since`,
-`get_levels`, `get_market_opens`, `get_price`, `get_prices`,
-`get_performance`, `get_asset_class_proof`, `get_market_regime`, `get_macro`,
-`get_economic_calendar`, `health`.
+Free tools: `check_trade`, `get_long_short`, `get_levels`, `get_price`,
+`get_prices`, `get_market_opens`, `get_market_regime`, `get_trend_reading`,
+`get_macro`, `get_economic_calendar`, `list_signals`, `get_signal`,
+`get_signals_since`, `get_proof`, `get_performance`, `get_asset_class_proof`,
+`get_check_history`, `get_playbook`, `get_checkable_assets`, `get_usage`,
+`health`.
 
 ## Connect
 
