@@ -22,7 +22,7 @@ what could not be checked, built from data a chart can't show:
 - **Scheduled event risk** — high-impact macro events inside your horizon vs your stop distance
 - **Liquidation math** — is your liquidation price within one ordinary day's volatility?
 - **Stop sanity** — wrong-side stops, stops inside the noise band
-- **Proven-edge conflicts** — measured, statistically proven edges pointing the other way
+- **Conflicts with the record** — signal types that pass our 30-day test and point the other way
 - **Falsifiers** — what would change the picture, so your agent can monitor
 
 Every check is logged and compared with real prices at its horizon. The `grade`
@@ -31,19 +31,19 @@ trade is, so do not act on them or show them.
 
 ### `log_trade` / `close_trade` / `get_journal` — the trade journal (Pro)
 Your agent says "in at 64,635" and the journal does the rest. `log_trade`
-snapshots full entry conditions automatically (grade, flags, regime — the
-same read as `check_trade`), and `close_trade` resolves the outcome from real
+snapshots full entry conditions automatically (flags and regime, the same
+read as `check_trade`), and `close_trade` resolves the outcome from real
 candles: return %, R multiple vs your initial stop, MAE/MFE (worst drawdown /
 best unrealized gain while open), and whether your stop or target level
 actually traded — wick-accurate. `get_journal` returns open positions with
-live unrealized PnL, closed history, and a personal calibration block:
-**your realized R per entry grade** — where your entries are actually good.
+live unrealized PnL, closed history, and your own statistics. They are also
+split by the older entry `grade`; that is a record of your trades, not a sign
+of which entries are good.
 
 Historical backfill: pass `opened_at` / `closed_at` (epoch seconds) to import
-past trades. Backfilled entries are graded by **your own `check_trade`
-nearest the fill** — the read you actually got at the time, never re-graded
-on today's tape; no matched check means the entry stays ungraded, so your
-calibration never lies to you. A 5-minute watchdog flags open trades whose
+past trades. Backfilled entries carry the read of **your own `check_trade`
+nearest the fill**, the one you actually got at the time, never redone on
+today's tape; with no matched check that field stays empty. A 5-minute watchdog flags open trades whose
 stop or target level trades. The journal is private to your account.
 
 `amend_trade` edits an open trade — trail your stop, adjust the target, fix
@@ -142,8 +142,8 @@ curl -s -X POST https://api.n0brains.com/mcp/ \
 
 Conditions assessments are analytical, not financial advice. We publish our
 full track record — wins, losses, and demoted signal types — at
-[n0brains.com/proof](https://n0brains.com/proof), including the calibration of
-the very grades this server hands out. Past performance does not guarantee
+[n0brains.com/proof](https://n0brains.com/proof). The trade check's letter and
+score have not passed our own test, so we do not present them as quality. Past performance does not guarantee
 future results.
 
 ---
