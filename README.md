@@ -4,12 +4,12 @@
 as a hosted [Model Context Protocol](https://modelcontextprotocol.io) server.
 
 - **Endpoint:** `https://api.n0brains.com/mcp/` (Streamable HTTP)
-- **Auth:** API key via `X-API-Key` or `Authorization: Bearer` — [free keys here](https://n0brains.com/signup)
+- **Auth:** OAuth sign-in, or a key in `X-API-Key` or `Authorization: Bearer` ([free key](https://n0brains.com/signup/))
 - **Registry:** [`com.n0brains/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=n0brains) (official MCP Registry)
 - **Receipts:** every verdict this server hands out is logged and publicly scored at [n0brains.com/proof](https://n0brains.com/proof)
 
-> This repo is the public connection guide. The server itself is hosted —
-> nothing to install, nothing to run locally.
+> This repo is the connection guide and a plugin that only holds the address. The server itself is hosted:
+> nothing runs on your machine.
 
 ## What your agent gets
 
@@ -84,7 +84,18 @@ Free tools: `check_trade`, `get_long_short`, `get_levels`, `get_price`,
 
 ## Connect
 
-### Claude Desktop / Claude Code
+Two ways in: **sign in** (your app opens our page and you approve it) or **a key** in the `X-API-Key` header
+([free key](https://n0brains.com/signup/)). `initialize` and `tools/list` need neither.
+
+### Apps with a connector page
+Add a custom MCP connector with this address and sign in when it asks:
+```
+https://api.n0brains.com/mcp/
+```
+Where the button is in ChatGPT, Claude, Gemini, Grok, Perplexity, Mistral, Copilot Studio, n8n, Zapier and others:
+[n0brains.com/agents](https://n0brains.com/agents/).
+
+### Config file
 ```json
 {
   "mcpServers": {
@@ -96,36 +107,32 @@ Free tools: `check_trade`, `get_long_short`, `get_levels`, `get_price`,
   }
 }
 ```
+Works in Claude Code, Cursor, Kiro, Junie, Continue, Goose and most others. These write it differently:
 
-Older clients without native Streamable HTTP support can bridge via
-[`mcp-remote`](https://github.com/geelen/mcp-remote):
-```json
-{
-  "mcpServers": {
-    "n0brains": {
-      "command": "npx",
-      "args": ["mcp-remote", "https://api.n0brains.com/mcp/",
-               "--header", "X-API-Key: intel_sk_YOUR_KEY"]
-    }
-  }
-}
-```
+| Client | Difference |
+|---|---|
+| Google Antigravity | `~/.gemini/config/mcp_config.json`, `serverUrl` in place of `url` |
+| Gemini CLI | `httpUrl` in place of `url` |
+| GitHub Copilot in VS Code | `servers` in place of `mcpServers` |
+| Cline | `"type": "streamableHttp"` |
+| Zed | `context_servers` in place of `mcpServers` |
+| OpenAI Codex | `config.toml`: `[mcp_servers.n0brains]` with `url = "https://api.n0brains.com/mcp/"`, then `codex mcp login n0brains` |
+| Grok Build | `grok mcp add --transport http n0brains https://api.n0brains.com/mcp/` |
 
-### claude.ai (custom connector)
-claude.ai connectors can't send custom headers — pass the key as a query
-parameter instead (headers win if both are present):
-```
-https://api.n0brains.com/mcp?api_key=intel_sk_YOUR_KEY
-```
-Settings → Connectors → Add custom connector → paste the URL. Note: URLs can
-end up in logs and screenshots — treat a query-param key like any secret, and
-rotate it from your dashboard if it leaks. If new server tools don't appear
-in existing chats, reconnect the connector and start a fresh chat (clients
-cache the tool catalog).
+### Install this repository as a plugin
+It holds the address, a short skill that tells your agent which tool answers which question, and no code.
 
-### Cursor / Cline / anything MCP
-Point the client at `https://api.n0brains.com/mcp/` with the `X-API-Key`
-header. `initialize` and `tools/list` are open (no key) for catalog discovery.
+| Client | Command |
+|---|---|
+| Claude Code | `/plugin marketplace add sbynode-ux/n0brains-mcp`, then `/plugin install n0brains@n0brains` |
+| Gemini CLI | `gemini extensions install https://github.com/sbynode-ux/n0brains-mcp` |
+
+Manifests for Antigravity, Kiro and other Agent Plugins readers (`plugin.json`) and for Cursor (`.cursor-plugin/`) are in the
+repository too.
+
+### Older clients
+Clients without Streamable HTTP can bridge via [`mcp-remote`](https://github.com/geelen/mcp-remote):
+`npx mcp-remote https://api.n0brains.com/mcp/ --header "X-API-Key: intel_sk_YOUR_KEY"`
 
 ### Quick smoke test
 ```bash

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "n0brains": {
+      "serverUrl": "https://api.n0brains.com/mcp/"
+    }
+  }
+}

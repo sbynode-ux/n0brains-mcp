@@ -1,0 +1,22 @@
+{
+  "name": "n0brains",
+  "version": "1.3.0",
+  "description": "Crypto trade checks, signals with a public record, positioning, levels and macro for AI agents. Places no orders.",
+  "author": {
+    "name": "n0brains",
+    "url": "https://n0brains.com"
+  },
+  "homepage": "https://n0brains.com/agents/",
+  "repository": "https://github.com/sbynode-ux/n0brains-mcp",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "trading",
+    "market-data",
+    "signals",
+    "liquidation-map",
+    "macro",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://n0brains.com/privacy/"
+}

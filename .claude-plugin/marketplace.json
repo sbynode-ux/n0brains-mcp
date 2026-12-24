@@ -1,0 +1,17 @@
+{
+  "name": "n0brains",
+  "owner": {
+    "name": "n0brains",
+    "url": "https://n0brains.com"
+  },
+  "metadata": {
+    "description": "The n0brains plugin"
+  },
+  "plugins": [
+    {
+      "name": "n0brains",
+      "source": "./",
+      "description": "Crypto trade checks, signals with a public record, positioning, levels and macro for AI agents. Places no orders."
+    }
+  ]
+}
