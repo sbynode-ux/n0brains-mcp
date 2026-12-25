@@ -153,6 +153,11 @@ full track record — wins, losses, and demoted signal types — at
 score have not passed our own test, so we do not present them as quality. Past performance does not guarantee
 future results.
 
+## Privacy and support
+
+- **Privacy Policy:** [n0brains.com/privacy](https://n0brains.com/privacy/)
+- **Support:** [info@n0brains.com](mailto:info@n0brains.com)
+
 ---
 **Links:** [Website](https://n0brains.com) · [Docs](https://n0brains.com/docs) ·
 [Proof](https://n0brains.com/proof) · [Pricing](https://n0brains.com/pricing) ·
