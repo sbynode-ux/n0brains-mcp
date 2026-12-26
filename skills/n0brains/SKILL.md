@@ -16,7 +16,7 @@ Connect the MCP server `https://api.n0brains.com/mcp/` (sign in when asked, or s
 
 | The user asks | Call |
 |---|---|
-| Should I take this trade? | `check_trade` with asset, side, and entry, stop, target, leverage when given |
+| Should I take this trade? | `check_trade` with asset, side, and entry, stop, target, leverage when given; `market` spot or futures (ask when you do not know) |
 | What is going on in the market? | `get_market_regime`, then `get_macro` and `get_economic_calendar` |
 | Who is long, who is short? | `get_long_short` |
 | Where are support and resistance? | `get_levels` |
