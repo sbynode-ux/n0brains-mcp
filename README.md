@@ -15,12 +15,13 @@ as a hosted [Model Context Protocol](https://modelcontextprotocol.io) server.
 
 ### `check_trade` — the flagship
 Submit a trade idea (asset, side, and optionally entry / stop / target /
-leverage / horizon). Get back what speaks for it, what speaks against it and
+leverage / horizon, and `market`: spot or futures). Get back what speaks for it, what speaks against it and
 what could not be checked, built from data a chart can't show:
 
 - **Positioning crowding** — funding z-score: are you joining the crowded side?
 - **Scheduled event risk** — high-impact macro events inside your horizon vs your stop distance
 - **Liquidation math** — is your liquidation price within one ordinary day's volatility?
+- **Costs of that market** — fees, slippage and, on futures, funding over your horizon; spot has no liquidation and no funding
 - **Stop sanity** — wrong-side stops, stops inside the noise band
 - **Conflicts with the record** — signal types that pass our 30-day test and point the other way
 - **Falsifiers** — what would change the picture, so your agent can monitor
